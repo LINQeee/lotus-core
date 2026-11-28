@@ -9,7 +9,7 @@
 struct LotusArray {
     size_t references;
     int32_t length;
-    LotusType elementType;
+    NativeType elementType;
     union {
         uint64_t bits;
         LotusString *string;

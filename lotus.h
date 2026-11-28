@@ -13,7 +13,7 @@
 #define LOTUS_CALL
 #endif
 
-#define LOTUS_COUNT(...) (sizeof((LotusType[]){__VA_ARGS__}) / sizeof(LotusType))
+#define LOTUS_COUNT(...) (sizeof((NativeType[]){__VA_ARGS__}) / sizeof(NativeType))
 
 #define LOTUS_FUNCTION(function, return_type, ...)             \
     reg(&(LotusFunctionInfo){.name = #function,                \
@@ -58,11 +58,11 @@ typedef enum {
     LOTUS_BOOL_ARRAY,
     LOTUS_STRING_ARRAY,
     LOTUS_ARRAY
-} LotusType;
+} NativeType;
 
 // LOTUS_ANY arguments borrow a const LotusValue pointer for the duration of the call
 typedef struct {
-    LotusType type;
+    NativeType type;
 
     union {
         int64_t i64;
@@ -74,9 +74,9 @@ typedef struct {
 typedef struct {
     const char *name;
     bool variadic;
-    LotusType returnType;
+    NativeType returnType;
     int argc;
-    LotusType args[32];
+    NativeType args[32];
     void *fn;
 } LotusFunctionInfo;
 
