@@ -10,4 +10,7 @@ LOTUS_EXPORT void _stringRelease(LotusString *str);
 LOTUS_EXPORT bool _stringEquals(const LotusString *left, const LotusString *right);
 LOTUS_EXPORT LotusString *_concat(LotusString *left, LotusString *right);
 
+// Consumes one owned reference to each operand
+LOTUS_EXPORT LotusString *_concatOwned(LotusString *left, LotusString *right);
+
 #endif
