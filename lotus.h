@@ -15,20 +15,20 @@
 
 #define LOTUS_COUNT(...) (sizeof((NativeType[]){__VA_ARGS__}) / sizeof(NativeType))
 
-#define LOTUS_FUNCTION(function, return_type, ...)             \
-    reg(&(LotusFunctionInfo){.name = #function,                \
-                             .returnType = return_type,        \
-                             .argc = LOTUS_COUNT(__VA_ARGS__), \
-                             .args = {__VA_ARGS__},            \
-                             .variadic = false,                \
+#define LOTUS_FUNCTION(function, return_type, ...)                      \
+    reg(&(LotusFunctionInfo){.name = #function,                         \
+                             .returnType = return_type,                 \
+                             .argc = LOTUS_COUNT(__VA_ARGS__),          \
+                             .args = (const NativeType[]){__VA_ARGS__}, \
+                             .variadic = false,                         \
                              .fn = function})
 
-#define LOTUS_VARIADIC(function, return_type, ...)             \
-    reg(&(LotusFunctionInfo){.name = #function,                \
-                             .returnType = return_type,        \
-                             .argc = LOTUS_COUNT(__VA_ARGS__), \
-                             .args = {__VA_ARGS__},            \
-                             .variadic = true,                 \
+#define LOTUS_VARIADIC(function, return_type, ...)                      \
+    reg(&(LotusFunctionInfo){.name = #function,                         \
+                             .returnType = return_type,                 \
+                             .argc = LOTUS_COUNT(__VA_ARGS__),          \
+                             .args = (const NativeType[]){__VA_ARGS__}, \
+                             .variadic = true,                          \
                              .fn = function})
 
 #define LOTUS_NATIVE_LIBRARY LOTUS_EXPORT void LOTUS_CALL lotusRegister(RegisterFunction reg)
@@ -76,7 +76,7 @@ typedef struct {
     bool variadic;
     NativeType returnType;
     int argc;
-    NativeType args[32];
+    const NativeType *args;
     void *fn;
 } LotusFunctionInfo;
 
